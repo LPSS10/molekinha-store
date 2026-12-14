@@ -1,20 +1,32 @@
 # ✦ Molekinha — E-commerce de Calçados Femininos
 
-Landing page e vitrine interativa desenvolvida para a loja de calçados femininos **Molekinha**, com paleta visual em roxo escuro, lilás suave e detalhes em rosé gold, além de sacola de compras lateral e Área do Cliente.
+Landing page e vitrine interativa desenvolvida para a loja de calçados femininos **Molekinha**, construída com **HTML5**, **CSS3** e **JavaScript puro (Vanilla JS)**. O projeto reúne identidade visual em roxo escuro, lilás suave e rosé gold, vitrine filtrável, carrinho de compras lateral com cupom de desconto, Área do Cliente e layout responsivo.
+
+[![Ver Demonstração ao Vivo](https://img.shields.io/badge/Demo%20Online-Molekinha%20Store-4B1378?style=for-the-badge&logo=githubpages&logoColor=E8B4B8)](https://lpss10.github.io/molekinha-store/)
+
+🔗 **Acessar o site online:** [https://lpss10.github.io/molekinha-store/](https://lpss10.github.io/molekinha-store/)
+
+---
 
 ## 🎨 Paleta de Cores
 
-- **Roxo Escuro:** `#2A0845` (cabeçalho, barra superior, botões principais e rodapé)
-- **Roxo Médio:** `#4B1378` (destaques e gradientes)
-- **Lilás Claro / Fundo:** `#D8B4E2` e `#F8F3FA` (fundos suaves e superfícies)
-- **Rosé Gold:** `#E8B4B8` / `#C98A90` (badges, acentos e botões de ação)
+- **Roxo Escuro (`#2A0845`):** Cabeçalho, barra superior de avisos, botões principais e rodapé.
+- **Roxo Médio (`#4B1378`):** Gradientes, destaques interativos e preços.
+- **Lilás Claro e Fundo (`#D8B4E2` / `#F8F3FA`):** Fundos suaves, superfícies da Área do Cliente e contrastes delicados.
+- **Rosé Gold (`#E8B4B8` / `#C98A90`):** Badges promocionais, bordas de destaque e ações de compra.
 
-## ✨ Funcionalidades
+---
 
-- **Página Inicial (Hero):** Apresentação da coleção, chamada para ação e destaque visual.
-- **Vitrine Filtrável:** Filtro por categorias (*Todos*, *Sandálias*, *Tênis Casuais*, *Sapatilhas*, *Botas & Coturnos*) e seleção de numeração (`34` a `39`).
-- **Sacola Lateral (Drawer):** Adicionar/remover itens, cálculo de subtotal, desconto com o cupom `MOLEKINHA15` (15% OFF) e finalização simulada.
-- **Área do Cliente:** Alternância entre login e cadastro, acesso rápido com conta demonstração e painel com pedidos recentes e dados do clube fidelidade.
+## ✨ Funcionalidades Front-end
+
+- **Página Inicial (Hero):** Banner de apresentação da coleção com chamada para ação, destaque de conforto e acesso rápido à coleção e à Área do Cliente.
+- **Vitrine Interativa e Filtros:** Filtro por categorias (*Todos*, *Sandálias*, *Tênis Casuais*, *Sapatilhas*, *Botas & Coturnos*) e seleção de numeração (`34` a `39`) em cada produto.
+- **Carrinho / Sacola Lateral (Drawer):** Painel deslizante para adicionar e remover itens, visualizar quantidade no contador do topo, acompanhar subtotal e total e simular a finalização do pedido com notificações visuais (toast).
+- **Sistema de Desconto com Cupom:** Suporte ao cupom **`MOLEKINHA15`** (15% de desconto), com opção de copiar o código no banner promocional e aplicá-lo diretamente no carrinho recalculando o total na hora.
+- **Responsividade:** Layout adaptável a diferentes tamanhos de tela (desktop, tablet e celular) por meio de CSS Grid, Flexbox e media queries (`@media (max-width: 820px)`), ajustando colunas, navegação e tipografia.
+- **Área do Cliente:** Alternância entre abas de login e cadastro, botão de acesso rápido com conta demonstração e painel com histórico de pedidos recentes e dados do clube fidelidade.
+
+---
 
 ## 📁 Estrutura de Pastas
 
