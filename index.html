@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Molekinha | Calçados Femininos</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Conexão com o CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Barra de Aviso -->
+  <div class="top-bar">
+    ✨ Frete Grátis acima de R$ 199 | Use o cupom <strong>MOLEKINHA15</strong> para 15% OFF na primeira compra!
+  </div>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#inicio" class="logo">
+        <span class="logo-icon">✦</span> Molekinha
+      </a>
+
+      <nav class="nav-links">
+        <a href="#inicio">Início</a>
+        <a href="#colecao">Coleção</a>
+        <a href="#promocoes">Ofertas</a>
+        <a href="#area-cliente">Área do Cliente</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-icon" onclick="irParaCliente()" title="Minha Conta">
+          👤 <span id="nav-user-label">Entrar</span>
+        </button>
+        <button class="btn-icon" onclick="toggleCart()" title="Minha Sacola">
+          🛍️ <span class="cart-badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero / Página Inicial -->
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="badge-hero">Nova Coleção Primavera / Verão</span>
+        <h1>Passos leves, estilo <span>inesquecível.</span></h1>
+        <p>Descubra o equilíbrio perfeito entre conforto absoluto e elegância contemporânea nos novos modelos Molekinha.</p>
+        <div class="hero-btns">
+          <a href="#colecao" class="btn-primary">Explorar Coleção</a>
+          <a href="#area-cliente" class="btn-outline">Clube Molekinha</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card-img">
+          <!-- Dica: Troque por src="assets/img/banner-hero.jpg" quando tiver sua imagem local -->
+          <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80" alt="Calçado Feminino Molekinha">
+        </div>
+        <div class="floating-tag">
+          <strong>Conforto Extra</strong>
+          <span>Palmilha anatômica exclusiva</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vitrine de Calçados -->
+  <section class="section" id="colecao">
+    <div class="container">
+      <div class="section-header">
+        <h2>Nossa Coleção</h2>
+        <p>Escolha seu modelo favorito, selecione sua numeração e adicione à sacola.</p>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" onclick="filtrarProdutos('todos', this)">Todos</button>
+        <button class="filter-btn" onclick="filtrarProdutos('sandalias', this)">Sandálias</button>
+        <button class="filter-btn" onclick="filtrarProdutos('tenis', this)">Tênis Casuais</button>
+        <button class="filter-btn" onclick="filtrarProdutos('sapatilhas', this)">Sapatilhas</button>
+        <button class="filter-btn" onclick="filtrarProdutos('botas', this)">Botas & Coturnos</button>
+      </div>
+
+      <div class="products-grid" id="products-grid">
+        <!-- Os cards são inseridos dinamicamente pelo js/script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Banner Promocional -->
+  <section class="container" id="promocoes">
+    <div class="promo-banner">
+      <div>
+        <span class="promo-tag">Exclusivo Online</span>
+        <h3>Ganhe 15% OFF no seu primeiro pedido</h3>
+        <p>Aplique o cupom na sacola de compras e aproveite parcelamento em até 6x sem juros.</p>
+      </div>
+      <div class="coupon-box" onclick="copiarCupom()">
+        CUPOM: <strong>MOLEKINHA15</strong> 📋
+      </div>
+    </div>
+  </section>
+
+  <!-- Área do Cliente -->
+  <section class="section client-section" id="area-cliente">
+    <div class="container">
+      <div class="section-header">
+        <h2>Área do Cliente</h2>
+        <p>Acompanhe seus pedidos, gerencie seus favoritos e acesse seus benefícios exclusivos.</p>
+      </div>
+
+      <!-- Tela de Login / Cadastro -->
+      <div class="auth-container" id="auth-view">
+        <div class="auth-tabs">
+          <button class="auth-tab active" onclick="switchAuthTab('login', this)">Já sou cliente</button>
+          <button class="auth-tab" onclick="switchAuthTab('register', this)">Criar conta</button>
+        </div>
+
+        <form id="login-form" onsubmit="fazerLogin(event)">
+          <div class="form-group">
+            <label for="login-email">E-mail</label>
+            <input type="email" id="login-email" placeholder="seuemail@exemplo.com" required>
+          </div>
+          <div class="form-group">
+            <label for="login-senha">Senha</label>
+            <input type="password" id="login-senha" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn-primary full-width">Entrar na Minha Conta</button>
+          <button type="button" class="btn-demo" onclick="loginDemonstracao()">
+            ✨ Entrar com Conta Demonstração
+          </button>
+        </form>
+
+        <form id="register-form" style="display: none;" onsubmit="fazerCadastro(event)">
+          <div class="form-group">
+            <label for="reg-nome">Nome Completo</label>
+            <input type="text" id="reg-nome" placeholder="Ex: Mariana Silva" required>
+          </div>
+          <div class="form-group">
+            <label for="reg-email">E-mail</label>
+            <input type="email" id="reg-email" placeholder="seuemail@exemplo.com" required>
+          </div>
+          <div class="form-group">
+            <label for="reg-senha">Criar Senha</label>
+            <input type="password" id="reg-senha" placeholder="Mínimo 6 caracteres" required>
+          </div>
+          <button type="submit" class="btn-primary full-width">Cadastrar e Acessar</button>
+        </form>
+      </div>
+
+      <!-- Painel Logado -->
+      <div class="dashboard-container" id="dashboard-view" style="display: none;">
+        <div class="dash-header">
+          <div>
+            <h3>Olá, <span id="user-name-display">Cliente</span>! 💜</h3>
+            <p id="user-email-display">cliente@molekinha.com.br</p>
+          </div>
+          <button class="btn-logout" onclick="fazerLogout()">Sair da Conta</button>
+        </div>
+
+        <div class="dash-grid">
+          <div class="dash-card">
+            <h4>📦 Meus Pedidos Recentes</h4>
+            <div id="orders-list">
+              <div class="order-item">
+                <div>
+                  <strong>Pedido #MK-8492</strong>
+                  <small>Sandália Salto Bloco Lilás (Tam. 36)</small>
+                </div>
+                <span class="status-badge status-delivered">Entregue</span>
+              </div>
+              <div class="order-item">
+                <div>
+                  <strong>Pedido #MK-9104</strong>
+                  <small>Tênis Casual Rosé Gold (Tam. 37)</small>
+                </div>
+                <span class="status-badge status-transit">Em transporte</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-card">
+            <h4>💜 Meus Dados & Endereço</h4>
+            <p><strong>Clube Fidelidade:</strong> Nível Roxo VIP (150 pts)</p>
+            <p><strong>Endereço Principal:</strong> Rua das Flores, 240 - Centro</p>
+            <p><strong>Telefone:</strong> (11) 99876-5432</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="logo footer-logo">✦ Molekinha</div>
+        <p>Calçados femininos pensados para unir delicadeza, atitude e conforto em cada passo.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#inicio">Página Inicial</a></li>
+          <li><a href="#colecao">Coleção Completa</a></li>
+          <li><a href="#area-cliente">Área do Cliente</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Atendimento</h4>
+        <ul>
+          <li>Segunda a Sexta: 9h às 18h</li>
+          <li>contato@molekinha.com.br</li>
+          <li>Troca grátis em até 30 dias</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Molekinha Calçados Femininos. Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <!-- Sacola Lateral (Drawer) -->
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3>Sua Sacola 🛍️</h3>
+      <button class="close-cart" onclick="toggleCart()">✕</button>
+    </div>
+
+    <div class="cart-items" id="cart-items">
+      <p class="empty-cart-msg">Sua sacola está vazia no momento.</p>
+    </div>
+
+    <div class="cart-footer">
+      <div class="coupon-input-row">
+        <input type="text" id="coupon-input" placeholder="Cupom (ex: MOLEKINHA15)">
+        <button onclick="aplicarCupom()">Aplicar</button>
+      </div>
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">R$ 0,00</span>
+        </div>
+        <div class="summary-row discount-row" id="discount-row" style="display: none;">
+          <span>Desconto (15%)</span>
+          <span id="cart-discount">- R$ 0,00</span>
+        </div>
+        <div class="summary-row total-row">
+          <span>Total</span>
+          <span id="cart-total">R$ 0,00</span>
+        </div>
+      </div>
+      <button class="btn-primary full-width" onclick="finalizarCompra()">Finalizar Pedido</button>
+    </div>
+  </aside>
+
+  <!-- Toast de Notificação -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Conexão com o JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>
