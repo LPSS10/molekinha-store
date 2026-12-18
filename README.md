@@ -1,4 +1,4 @@
-# ✦ Molekinha — E-commerce de Calçados Femininos
+# ✦ Molekinha - E-commerce de Calçados Femininos
 
 Landing page e vitrine interativa desenvolvida para a loja de calçados femininos **Molekinha**, construída com **HTML5**, **CSS3** e **JavaScript puro (Vanilla JS)**. O projeto reúne identidade visual em roxo escuro, lilás suave e rosé gold, vitrine filtrável, carrinho de compras lateral com cupom de desconto, Área do Cliente e layout responsivo.
 
